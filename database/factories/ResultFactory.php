@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\Attempt;
 use App\Models\Result;
 use App\Models\Cbt;
 use App\Models\Student;
@@ -22,7 +23,7 @@ class ResultFactory extends Factory
         return [
             'cbt_id'=>Cbt::factory(),
             'student_id'=>Student::factory(),
-            'attempt_id'=>"",
+            'attempt_id'=>Attempt::factory(),
             'score'=>fake()->numberBetween(0,100),
             'finalized_at'=>fake()->dateTimeBetween('-1 month', 'now'),            
         ];

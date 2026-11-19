@@ -34,8 +34,8 @@ class Student extends Model
     }
 
     // answers
-    public function answers(): HasMany
-    {
-        return $this->hasMany(Answer::class);
-    }
+    // public function answers(): HasMany
+    // {
+    //     return $this->hasMany(Answer::class);
+    // }
 }
