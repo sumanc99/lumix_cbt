@@ -13,11 +13,11 @@ return new class extends Migration
     {
         Schema::create('cbts', function (Blueprint $table) {
             $table->id();
-            $table->string("title");
-            $table->unsignedInteger("duration");
-            $table->unsignedInteger("total_questions");
-            $table->string("status")->default("active");
-            $table->unsignedInteger("total_marks");
+            $table->string('title');
+            $table->unsignedInteger('duration');
+            $table->unsignedInteger('total_questions');
+            $table->string('status')->default('active');
+            $table->decimal('total_marks', 8, 2);
             $table->timestamps();
         });
     }

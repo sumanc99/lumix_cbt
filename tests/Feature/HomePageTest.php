@@ -1,13 +1,12 @@
 <?php
 
-test('the home page displays sign in link, access code input, and start button', function () {
-    $response = $this->get(route('home'));
+use Inertia\Testing\AssertableInertia as Assert;
 
-    $response
+test('the home page renders the React Inertia access code entry page', function () {
+    $this->get(route('home'))
         ->assertOk()
-        ->assertSee('Lumix CBT')
-        ->assertSee('Sign in')
-        ->assertSee('href="'.route('login').'"', false)
-        ->assertSee('name="access_code"', false)
-        ->assertSee('Start');
+        ->assertInertia(fn (Assert $page) => $page
+            ->component('Home')
+            ->where('adminLoginUrl', '/admin/login')
+        );
 });

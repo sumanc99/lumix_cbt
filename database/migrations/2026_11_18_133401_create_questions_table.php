@@ -15,8 +15,8 @@ return new class extends Migration
             $table->id();
             $table->foreignId('cbt_id')->constrained()->cascadeOnDelete();
             $table->text('question');
-            $table->string('type')->default("mcq");
-            $table->unsignedInteger('mark');
+            $table->string('type')->default('mcq');
+            $table->decimal('mark', 8, 2);
             $table->timestamps();
         });
     }

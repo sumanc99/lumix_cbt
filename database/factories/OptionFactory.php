@@ -19,9 +19,18 @@ class OptionFactory extends Factory
     public function definition(): array
     {
         return [
-            'question_id'=> Question::factory(),
-            'option_text'=> fake()->sentence(3),
-            'is_correct'=> fake()->boolean(25)
+            'question_id' => Question::factory(),
+            'option_text' => fake()->sentence(3),
+            'image_path' => null,
+            'is_correct' => false,
+            'position' => 0,
         ];
+    }
+
+    public function correct(): static
+    {
+        return $this->state(fn (): array => [
+            'is_correct' => true,
+        ]);
     }
 }

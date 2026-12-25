@@ -1,14 +1,7 @@
 <?php
 
-test('the login page displays email input, password input, and sign in button', function () {
-    $response = $this->get(route('login'));
-
-    $response
+test('the admin login page renders via Filament', function () {
+    $this->get('/admin/login')
         ->assertOk()
-        ->assertSee('Sign in')
-        ->assertSee('name="email"', false)
-        ->assertSee('type="email"', false)
-        ->assertSee('name="password"', false)
-        ->assertSee('type="password"', false)
-        ->assertSee('type="submit"', false);
+        ->assertSee('Sign in');
 });

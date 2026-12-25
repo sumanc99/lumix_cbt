@@ -19,9 +19,13 @@ class QuestionFactory extends Factory
     public function definition(): array
     {
         return [
-           'cbt_id'=> Cbt::factory(),
-           'question'=> fake()->sentence(),
-           'mark'=> fake()->numberBetween(0,100)
+            'cbt_id' => Cbt::factory(),
+            'question' => fake()->sentence().'?',
+            'image_path' => null,
+            'type' => 'mcq',
+            'mark' => fake()->randomElement([1, 1.5, 2, 2.5, 5]),
+            'position' => 0,
+            'explanation' => null,
         ];
     }
 }

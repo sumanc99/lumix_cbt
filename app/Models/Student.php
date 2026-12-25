@@ -1,41 +1,88 @@
 <?php
 
 namespace App\Models;
-use App\Models\Result;
 
+use App\Enums\StudentStatus;
+use Database\Factories\StudentFactory;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Student extends Model
 {
+    /** @use HasFactory<StudentFactory> */
     use HasFactory;
-    
-    public $fillable = ["fullname"];
 
-    // relationships
+    /** @var list<string> */
+    protected $fillable = [
+        'admission_number',
+        'fullname',
+        'status',
+    ];
 
-    // results 
-    public function results():HasMany
+    /**
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'status' => StudentStatus::class,
+        ];
+    }
+
+    /**
+     * @return HasMany<Result, $this>
+     */
+    public function results(): HasMany
     {
         return $this->hasMany(Result::class);
     }
 
-    // attempts
+    /**
+     * @return HasMany<Attempt, $this>
+     */
     public function attempts(): HasMany
     {
         return $this->hasMany(Attempt::class);
     }
 
-    // access code 
+    /**
+     * @return HasMany<AccessCode, $this>
+     */
     public function accessCode(): HasMany
     {
         return $this->hasMany(AccessCode::class);
     }
 
-    // answers
-    // public function answers(): HasMany
-    // {
-    //     return $this->hasMany(Answer::class);
-    // }
+    /**
+     * @return HasMany<StudentEnrollment, $this>
+     */
+    public function enrollments(): HasMany
+    {
+        return $this->hasMany(StudentEnrollment::class);
+    }
+
+    /**
+     * Enrollment for the currently active academic session.
+     *
+     * @return HasOne<StudentEnrollment, $this>
+     */
+    public function currentEnrollment(): HasOne
+    {
+        return $this->hasOne(StudentEnrollment::class)
+            ->whereHas('academicSession', function (Builder $query): void {
+                $query->where('is_active', true);
+            });
+    }
+
+    public function enrollmentForSession(AcademicSession|int $session): ?StudentEnrollment
+    {
+        $sessionId = $session instanceof AcademicSession ? $session->getKey() : $session;
+
+        return $this->enrollments()
+            ->where('academic_session_id', $sessionId)
+            ->first();
+    }
 }

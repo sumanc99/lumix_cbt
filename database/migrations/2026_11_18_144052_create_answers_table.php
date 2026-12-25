@@ -13,12 +13,12 @@ return new class extends Migration
     {
         Schema::create('answers', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('attempt_id');
-            $table->foreignId('question_id');
-            $table->foreignId('option_id');
+            $table->foreignId('attempt_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('question_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('option_id')->nullable()->constrained()->nullOnDelete();
             $table->timestamps();
 
-            $table->unique(['attempt_id','question_id']);
+            $table->unique(['attempt_id', 'question_id']);
         });
     }
 

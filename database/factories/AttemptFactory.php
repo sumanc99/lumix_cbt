@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Enums\AttemptStatus;
 use App\Models\AccessCode;
 use App\Models\Attempt;
 use App\Models\Cbt;
@@ -21,9 +22,25 @@ class AttemptFactory extends Factory
     public function definition(): array
     {
         return [
-            'cbt_id'=> Cbt::factory(),
-            'student_id'=> Student::factory(),
-            'access_code_id'=> AccessCode::factory(),
+            'cbt_id' => Cbt::factory(),
+            'student_id' => Student::factory(),
+            'access_code_id' => fn (array $attributes): int => AccessCode::factory()->create([
+                'cbt_id' => $attributes['cbt_id'],
+                'student_id' => $attributes['student_id'],
+            ])->id,
+            'status' => AttemptStatus::InProgress,
+            'started_at' => now(),
+            'expires_at' => now()->addMinutes(30),
+            'submitted_at' => null,
+            'question_order' => null,
         ];
+    }
+
+    public function submitted(): static
+    {
+        return $this->state(fn (): array => [
+            'status' => AttemptStatus::Submitted,
+            'submitted_at' => now(),
+        ]);
     }
 }
