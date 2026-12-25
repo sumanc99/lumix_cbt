@@ -6,12 +6,21 @@
                 <span>Lumix CBT</span>
             </a>
 
-            <a
-                href="{{ route('login') }}"
-                class="inline-flex items-center justify-center rounded-md border border-black bg-white px-4 py-2 text-sm font-medium text-black transition hover:bg-black hover:text-white focus:outline-none focus:ring-2 focus:ring-black focus:ring-offset-2"
-            >
-                Sign in
-            </a>
+            @auth
+                <a
+                    href="{{ route('dashboard') }}"
+                    class="inline-flex items-center justify-center rounded-md border border-black bg-white px-4 py-2 text-sm font-medium text-black transition hover:bg-black hover:text-white focus:outline-none focus:ring-2 focus:ring-black focus:ring-offset-2"
+                >
+                    Dashboard
+                </a>
+            @else
+                <a
+                    href="{{ route('login') }}"
+                    class="inline-flex items-center justify-center rounded-md border border-black bg-white px-4 py-2 text-sm font-medium text-black transition hover:bg-black hover:text-white focus:outline-none focus:ring-2 focus:ring-black focus:ring-offset-2"
+                >
+                    Sign in
+                </a>
+            @endauth
         </header>
 
         <main class="flex flex-1 items-center justify-center px-6 py-12">

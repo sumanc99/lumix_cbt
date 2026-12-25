@@ -25,7 +25,7 @@
                     </p>
                 </div>
 
-                <form action="#" method="POST" class="flex flex-col gap-5">
+                <form action="{{ route('login.store') }}" method="POST" class="flex flex-col gap-5">
                     @csrf
 
                     <div class="flex flex-col gap-2">
